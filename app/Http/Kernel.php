@@ -20,6 +20,10 @@ class Kernel extends HttpKernel
             'throttle:api',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
         ],
+
+        'web' => [
+        \Illuminate\Routing\Middleware\SubstituteBindings::class,
+        ],
     ];
 
     protected $routeMiddleware = [

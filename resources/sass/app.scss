@@ -1,0 +1,207 @@
+@import '~bootstrap/scss/bootstrap';
+
+@include media-breakpoint-up(lg) {
+    .nav-center {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+// Navbar container width and spacing
+.navbar > .container {
+    max-width: 1150px;
+}
+
+@media (min-width: 1150px) {
+    .navbar > .container {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+// Global page style
+body { background: rgb(30, 42, 56); font-family: sans-serif; }
+
+// Global navbar link styles
+.navbar-nav .nav-link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 12px 20px !important;
+    font-size: 1.1rem;
+    transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+// Navbar links borders and hover
+@media (min-width: 992px) {
+    .navbar-nav .nav-link {
+        width: auto;
+        padding: 0 28px !important;
+        border-left: 1px solid #495057;
+        border-right: 1px solid #495057;
+    }
+
+    .navbar-nav .nav-link:hover {
+        border-left-color: #ffffff;
+        border-right-color: #ffffff;
+        position: relative;
+        z-index: 2;
+    }
+
+    // double borders issue fix
+    .navbar-nav .nav-item + .nav-item .nav-link {
+        margin-left: -1px;
+    }
+}
+
+
+// Navbar background color
+.bg-1 {
+    background-color: rgb(7, 23, 33);
+}
+
+// Navbar text color
+.fg-2 .navbar-brand {
+    color: #ffffff;
+}
+
+// bg photos & transperency
+.side-bg {
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    width: 35vw;
+    object-fit: cover;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.25;
+    mix-blend-mode: lighten;
+}
+
+
+.half-transparent-left {
+    left: 0;
+    -webkit-mask-image: linear-gradient(to right,
+        #000 0%,
+        rgba(0, 0, 0, 0.6) 30%,
+        rgba(0, 0, 0, 0.15) 60%,
+        transparent 85%);
+    mask-image: linear-gradient(to right,
+        #000 0%,
+        rgba(0, 0, 0, 0.6) 30%,
+        rgba(0, 0, 0, 0.15) 60%,
+        transparent 85%);
+}
+
+.half-transparent-right {
+    right: 0;
+    -webkit-mask-image: linear-gradient(to left,
+        #000 0%,
+        rgba(0, 0, 0, 0.6) 30%,
+        rgba(0, 0, 0, 0.15) 60%,
+        transparent 85%);
+    mask-image: linear-gradient(to left,
+        #000 0%,
+        rgba(0, 0, 0, 0.6) 30%,
+        rgba(0, 0, 0, 0.15) 60%,
+        transparent 85%);
+}
+
+
+// main page center dark block
+.main-center-block {
+    position: relative;
+    z-index: 1;
+    background-color: rgba(10, 15, 15, 0.75);
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 30px;
+    max-width: 1200px;
+}
+
+// Login and register page styles
+.login-wrapper {
+    min-height: calc(100vh - 60px);
+    padding: 40px 20px;
+}
+
+.login-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 700px;
+    background-color: rgba(10, 15, 15, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    padding: 60px 55px;
+    font-size: 1.1rem;
+    backdrop-filter: blur(6px);
+
+    // top login and register text
+    h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-weight: 600;
+        font-size: 3rem;
+    }
+
+    // login and register button
+    .btn {
+        font-size: 1.2rem;
+        padding: 14px !important;
+    }
+}
+
+.login-input {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid #495057;
+    color: #ffffff;
+    padding: 14px 18px;
+    font-size: 1.15rem;
+
+    &:focus {
+        background-color: rgba(255, 255, 255, 0.12);
+        border-color: #ffffff;
+        color: #ffffff;
+        box-shadow: none;
+    }
+}
+
+.login-line {
+    position: relative;
+    z-index: 1;
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 600;
+    max-width: 750px;
+    line-height: 1.4;
+    -webkit-text-stroke: 2px #000000;
+    paint-order: stroke fill;
+    margin-bottom: 30px !important;
+}
+
+.hero-title {
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 700;
+    font-size: 2.2rem;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+// Main page button style
+.btn-grn {
+    background-color: #07a721;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 4px;
+    
+    &:hover {
+        background-color: #01961a;
+        color: #ffffff;
+    }
+}

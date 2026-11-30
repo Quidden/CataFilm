@@ -1,5 +1,6 @@
 # CataFilm
-Coursework №6  A server-based web application for keeping your own film buff’s diary (a simplified version of Letterboxd)
+
+Coursework №6 A server-based web application for keeping your own film buff’s diary (a simplified version of Letterboxd)
 
 ## Running the project
 
@@ -38,7 +39,11 @@ chmod 666 database/database.sqlite
 **[All platforms]**
 
 ```bash
-docker compose -f compose.dev.yaml up --build -d workspace
+docker compose -f compose.dev.yaml up --build -d postgres workspace
+```
+
+```bash
+docker compose -f compose.dev.yaml exec postgres sh -c 'until pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"; do sleep 1; done'
 ```
 
 ```bash
