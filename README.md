@@ -14,24 +14,10 @@ Choose the setup commands for your platform and shell.
 Copy-Item .env.example .env   # skip if .env already exists
 ```
 
-```powershell
-New-Item -ItemType File -Path database/database.sqlite   # skip if the file already exists
-```
-
 **[Linux / macOS / Git Bash]**
 
 ```bash
 cp .env.example .env   # skip if .env already exists
-```
-
-```bash
-touch database/database.sqlite   # skip if the file already exists
-```
-
-**[Linux / macOS only]**
-
-```bash
-chmod 666 database/database.sqlite
 ```
 
 ### Development
@@ -66,6 +52,18 @@ docker compose -f compose.dev.yaml exec workspace php artisan db:seed
 docker compose -f compose.dev.yaml up --build -d app nginx
 ```
 
+## Bootstrap and Sass
+
+Install dependencies for frontend with these commands:
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
 The development applocation is accesible at **http://localhost:8000**. For database administratration pgadmin runs at **http://localhost:5050** and it's default username and email can be edited in .env file.
 
 ### Production
@@ -76,6 +74,9 @@ The development applocation is accesible at **http://localhost:8000**. For datab
 docker compose -f compose.prod.yaml up --build -d
 ```
 
+```bash
+docker compose -f compose.prod.yaml exec app php artisan migrate --force
+```
 The production applocation is accesible at **http://localhost:80**.
 
 ## API documentation (Swagger)
