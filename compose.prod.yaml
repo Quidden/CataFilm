@@ -20,7 +20,6 @@ services:
       target: production
     restart: unless-stopped
     volumes:
-      - ./database/database.sqlite:/var/www/database/database.sqlite
       - laravel-storage-production:/var/www/storage  
     env_file:
       - .env
