@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\ChangePasswordRequest;
 use App\Http\Requests\Api\LoginRequest;
+use App\Http\Requests\Api\RegisterRequest;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Hash;
@@ -39,6 +41,26 @@ use OpenApi\Annotations as OA;
  */
 
 class AuthController extends Controller{
+
+    public function register(RegisterRequest $request): JsonResponse
+    {
+        $data = $request->validated();
+
+        if ($data['password'] !== $data['password_confirmation']) {
+            return response()->json([
+                'message' => 'Passwords do not match',
+            ], 422);
+        }
+        $user = User::create([
+            'username' => $data['username'],
+            'email' => $data['email'],
+            'password' => $data['password']
+        ]);
+
+        return response()->json([
+            'message' => 'Registration successful',
+        ], 201);
+    }
     public function login(LoginRequest $request): JsonResponse
     {
         $data = $request->validated();
@@ -50,8 +72,49 @@ class AuthController extends Controller{
                 'message' => 'Invalid credentials',
             ], 401);
         }
+
+        $token = $user->createToken('auth_token')->plainTextToken;
+
         return response()->json([
-            'message' => 'Login successful',
+            'auth_token' => $token
         ], 200);
     }
+
+    public function logout(): JsonResponse
+    {
+        auth()->user()->tokens()->delete();
+        return response()->json([
+            'message' => 'Logout successful',
+        ], 200);
+    }
+
+    public function change_pass(ChangePasswordRequest $request): JsonResponse
+    {
+        if (!Hash::check($request->current_password, auth()->user()->password)) {
+            return response()->json([
+                'message' => 'Invalid current password',
+            ], 422);
+        }
+        if ($request->new_password !== $request->new_password_confirmation) {
+            return response()->json([
+                'message' => 'Passwords do not match',
+            ], 422);
+        }
+        $user = auth()->user();
+        $user->password = $request->new_password;
+        $user->save();
+
+        auth()->user()->tokens()->delete();
+
+        return response()->json([
+            'message' => 'Password changed successfully',
+        ], 200);
+    }
+
+    public function me(): JsonResponse{
+        return response()->json([
+            'user' => auth()->user(),
+        ], 200);
+    }
+
 }
