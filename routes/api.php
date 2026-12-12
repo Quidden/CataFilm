@@ -26,6 +26,10 @@ Route::name('api.')->group(function () {
         Route::get('movies/{id}', [MovieController::class, 'getMovie'])->name('get');
     });
     Route::name('AUTH.')->group(function () {
+        Route::post('register', [AuthController::class, 'register'])->name('register');
         Route::post('login', [AuthController::class, 'login'])->name('login');
+        Route::patch('change_pass', [AuthController::class, 'change_pass'])->middleware('auth:sanctum')->name('change-pass');
+        Route::post('logout', [AuthController::class, 'logout'])->middleware('auth:sanctum')->name('logout');
+        Route::get('me', [AuthController::class, 'me'])->middleware('auth:sanctum')->name('me');
     });
 });

@@ -3,8 +3,11 @@ services:
     build:
       context: .
     volumes:
-      - ./.env:/var/www/html/.env:ro
-      - ./database/database.sqlite:/var/www/html/database/database.sqlite
+      - type: bind
+        source: .
+        target: /var/www/html
+        bind:
+          create_host_path: false
     expose:
       - "9000"
 

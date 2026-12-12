@@ -18,6 +18,11 @@ class Handler extends ExceptionHandler
         'password_confirmation',
     ];
 
+    protected function shouldReturnJson($request, \Throwable $e)
+    {
+        return $request->is('api/*')
+            || parent::shouldReturnJson($request, $e);
+    }
     public function register()
     {
         $this->renderable(function (NotFoundHttpException $e) {
