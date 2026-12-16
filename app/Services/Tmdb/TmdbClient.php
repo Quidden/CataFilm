@@ -7,11 +7,13 @@ class TmdbClient
 {
     private string $baseUrl;
     private string $token;
+    private TmdbMovieMapper $mapper;
 
-    public function __construct()
+    public function __construct(TmdbMovieMapper $mapper)
     {
         $this->baseUrl = config('services.tmdb.base_url');
         $this->token = config('services.tmdb.token');
+        $this->mapper = $mapper;
         if (empty($this->token)) {
             throw new RuntimeException('TMDb API token is not configured.');
         }
@@ -23,7 +25,7 @@ class TmdbClient
             ->acceptJson()
             ->timeout(15)
             ->get(
-                $this->baseUrl . '/' . ltrim($endpoint, '/'),
+                rtrim($this->baseUrl, '/') . '/' . ltrim($endpoint, '/'),
                 $params
             );
         $response->throw();
@@ -36,18 +38,37 @@ class TmdbClient
 
     public function search(string $query, array $params = []): array
     {
-        return $this->get('search/movie', [
+        $data = $this->get('search/movie', [
                 'query' => $query
             ] + $params);
+        return [
+            'page' => $data['page'] ?? 1,
+            'results' => $this->mapper->mapMovies($data),
+            'total_pages' => $data['total_pages'] ?? 0,
+            'total_results' => $data['total_results'] ?? 0,
+        ];
     }
 
     public function getMovieDetails(int $movieId): array
     {
-        return $this->get("movie/{$movieId}");
+        $data = $this->get("movie/{$movieId}");
+        return $this->mapper->mapMovie($data);
     }
 
     public function getGenres(): array
     {
-        return $this->get('genre/movie/list');
+        $data = $this->get('genre/movie/list');
+        return $this->mapper->mapGenres($data);
+    }
+
+    public function getPopularMovies(array $params = []): array
+    {
+        $data = $this->get('movie/popular', $params);
+        return [
+            'page' => $data['page'] ?? 1,
+            'results' => $this->mapper->mapMovies($data),
+            'total_pages' => $data['total_pages'] ?? 0,
+            'total_results' => $data['total_results'] ?? 0,
+        ];
     }
 }
