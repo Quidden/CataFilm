@@ -205,3 +205,45 @@ body { background: rgb(30, 42, 56); font-family: sans-serif; }
         color: #ffffff;
     }
 }
+
+// Movies film-reel side borders
+.movies-film-block {
+    padding-left: 68px;
+    padding-right: 68px;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 48px;
+        background-image: url('/images/Film-reel-border.png');
+        background-repeat: repeat-y;
+        background-size: 100% auto;
+        background-position: center -3px;
+        pointer-events: none;
+        opacity: 0.85;
+    }
+
+    &::before {
+        left: 0;
+    }
+
+    &::after {
+        right: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .movies-film-block {
+        padding-left: 40px;
+        padding-right: 40px;
+
+        &::before,
+        &::after {
+            width: 28px;
+            background-position: center -2px;
+        }
+    }
+}

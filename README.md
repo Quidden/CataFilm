@@ -64,7 +64,13 @@ npm install
 npm run dev
 ```
 
-The development applocation is accesible at **http://localhost:8000**. For database administratration pgadmin runs at **http://localhost:5050** and it's default username and email can be edited in .env file.
+The development applocation is accesible at **http://localhost:8000**.
+
+For database administratration pgadmin runs at **http://localhost:5050** and it's default username and email can be edited in .env file.
+
+```bash
+docker compose -f compose.dev.yaml up -d pgadmin
+```
 
 ### Production
 
@@ -77,6 +83,7 @@ docker compose -f compose.prod.yaml up --build -d
 ```bash
 docker compose -f compose.prod.yaml exec app php artisan migrate --force
 ```
+
 The production applocation is accesible at **http://localhost:80**.
 
 ## API documentation (Swagger)
