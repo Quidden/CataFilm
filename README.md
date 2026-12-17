@@ -1,38 +1,90 @@
 # CataFilm
-Coursework №6  A server-based web application for keeping your own film buff’s diary (a simplified version of Letterboxd)
+
+Coursework №6 A server-based web application for keeping your own film buff’s diary (a simplified version of Letterboxd)
 
 ## Running the project
 
+### Initial setup
+
+Choose the setup commands for your platform and shell.
+
+**[Windows only — PowerShell]**
+
+```powershell
+Copy-Item .env.example .env   # skip if .env already exists
+```
+
+**[Linux / macOS / Git Bash]**
+
 ```bash
 cp .env.example .env   # skip if .env already exists
-touch database/database.sqlite   # skip if the file already exists
-chmod 666 database/database.sqlite
-
-docker compose up -d --build
-
-docker compose exec app composer install --no-interaction --prefer-dist
-docker compose exec app php artisan key:generate   # skip if APP_KEY is already set in .env
-docker compose exec app php artisan migrate
-docker compose exec app php artisan db:seed
 ```
 
-The app is served on **http://localhost:8000**.
+### Development
 
-Notes:
-- The project directory is bind-mounted into `app` and `nginx` at `/var/www/html`. PHP code changes are available immediately without rebuilding the image.
-- Artisan and Composer commands run in `app` write directly to the project directory on your computer. Generated files appear in your IDE and survive container recreation.
-- The container uses the local `vendor/` directory. Run `docker compose exec app composer install --no-interaction --prefer-dist` on a fresh checkout and after changing `composer.lock`.
-- Rebuild the image after changing the Dockerfile or system dependencies. After changing Compose mounts, run `docker compose up -d --force-recreate app nginx`; restarting existing containers does not update their mounts.
-
-For example, generate a request from the project directory:
+**[All platforms]**
 
 ```bash
-docker compose exec app ./artisan make:request Api/ExampleRequest
+docker compose -f compose.dev.yaml up --build -d postgres workspace
 ```
 
-The file is created at `app/Http/Requests/Api/ExampleRequest.php` on your computer. Use `make:request ExampleRequest` to create it directly in `app/Http/Requests`.
+```bash
+docker compose -f compose.dev.yaml exec postgres sh -c 'until pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"; do sleep 1; done'
+```
 
-Keep `artisan` line endings set to LF, as required by `.gitattributes`, so that `./artisan` runs correctly in the Linux container.
+```bash
+docker compose -f compose.dev.yaml exec workspace composer install
+```
+
+```bash
+docker compose -f compose.dev.yaml exec workspace php artisan key:generate   # skip if APP_KEY is already set in .env
+```
+
+```bash
+docker compose -f compose.dev.yaml exec workspace php artisan migrate
+```
+
+```bash
+docker compose -f compose.dev.yaml exec workspace php artisan db:seed
+```
+
+```bash
+docker compose -f compose.dev.yaml up --build -d app nginx
+```
+
+## Bootstrap and Sass
+
+Install dependencies for frontend with these commands:
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+The development applocation is accesible at **http://localhost:8000**.
+
+For database administratration pgadmin runs at **http://localhost:5050** and it's default username and email can be edited in .env file.
+
+```bash
+docker compose -f compose.dev.yaml up -d pgadmin
+```
+
+### Production
+
+**[All platforms]**
+
+```bash
+docker compose -f compose.prod.yaml up --build -d
+```
+
+```bash
+docker compose -f compose.prod.yaml exec app php artisan migrate --force
+```
+
+The production applocation is accesible at **http://localhost:80**.
 
 ## API documentation (Swagger)
 
@@ -41,4 +93,4 @@ Once the app is running:
 - Swagger UI: http://localhost:8000/api/documentation
 - Raw OpenAPI JSON: http://localhost:8000/docs/api-docs.json
 
-The docs are generated from `@OA\*` annotations in `app/Annotations/Api` and `app/Http/Controllers/Api`. In local development, `L5_SWAGGER_GENERATE_ALWAYS=true` (set in `.env`) makes them regenerate automatically on every request, so no manual step or image rebuild is needed after changing annotations.
+The docs are generated from `@OA\*` annotations in `app/Annotations/Api` and `app/Http/Controllers/Api`. In local development, `L5_SWAGGER_GENERATE_ALWAYS=true` (set in `.env`) makes them regenerate automatically on every request, so no manual step is needed after changing annotations. (rebuild the image as noted above).
