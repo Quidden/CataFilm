@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\Api\GenreController;
 use App\Http\Controllers\Api\MovieController;
+use App\Http\Middleware\LogAuthenticatedRequest;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\AuthController;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,5 +25,12 @@ Route::name('api.')->group(function () {
     Route::name('movies.')->group(function () {
         Route::get('movies', [MovieController::class, 'getMovieList'])->name('list');
         Route::get('movies/{id}', [MovieController::class, 'getMovie'])->name('get');
+    });
+    Route::name('AUTH.')->middleware(LogAuthenticatedRequest::class)->group(function () {
+        Route::post('register', [AuthController::class, 'register'])->name('register');
+        Route::post('login', [AuthController::class, 'login'])->name('login');
+        Route::patch('change_pass', [AuthController::class, 'change_pass'])->middleware('auth:sanctum')->name('change-pass');
+        Route::post('logout', [AuthController::class, 'logout'])->middleware('auth:sanctum')->name('logout');
+        Route::get('me', [AuthController::class, 'me'])->middleware('auth:sanctum')->name('me');
     });
 });
