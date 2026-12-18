@@ -126,12 +126,12 @@ class AuthController extends Controller{
      *     path="/api/logout",
      *     operationId="authLogout",
      *     tags={"Auth"},
-     *     summary="Sign out from all devices",
-     *     description="Revokes all access tokens belonging to the current user, including the token used for this request.",
+     *     summary="Sign out from the current session",
+     *     description="Revokes the access token used for this request.",
      *     security={{"bearerAuth": {}}},
      *     @OA\Response(
      *         response=200,
-     *         description="All access tokens revoked",
+     *         description="Current access token revoked",
      *         @OA\JsonContent(
      *             type="object",
      *             required={"message"},
@@ -143,7 +143,7 @@ class AuthController extends Controller{
      */
     public function logout(): JsonResponse
     {
-        auth()->user()->tokens()->delete();
+        auth()->user()->currentAccessToken()->delete();
         return response()->json([
             'message' => 'Logout successful',
         ], 200);
