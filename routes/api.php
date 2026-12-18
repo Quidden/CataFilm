@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\MovieController;
 use App\Http\Middleware\LogAuthenticatedRequest;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\UserMovieListController;
 
 /*
 |--------------------------------------------------------------------------
@@ -33,4 +34,11 @@ Route::name('api.')->group(function () {
         Route::post('logout', [AuthController::class, 'logout'])->middleware('auth:sanctum')->name('logout');
         Route::get('me', [AuthController::class, 'me'])->middleware('auth:sanctum')->name('me');
     });
+    Route::name('my-movies.')->middleware('auth:sanctum')->group(function () {
+            Route::get('my-movies', [UserMovieListController::class, 'index'])->name('index');
+            Route::post('my-movies', [UserMovieListController::class, 'store'])->name('store');
+            Route::patch('my-movies/{id}', [UserMovieListController::class, 'update'])->name('update');
+            Route::delete('my-movies/{id}', [UserMovieListController::class, 'destroy'])->name('destroy');
+            Route::post('my-movies/{id}/rewatch', [UserMovieListController::class, 'rewatch'])->name('rewatch');
+        });
 });
