@@ -14,6 +14,7 @@ class UserMovieListResource extends JsonResource
                 'id' => $this->movie->id,
                 'title' => $this->movie->title,
                 'poster_path' => $this->movie->poster_path,
+                'genres' => new GenresCollection($this->movie->genres),
             ],
             'status' => $this->status,
             'rating' => $this->rating,

@@ -6,6 +6,7 @@ use App\Http\Middleware\LogAuthenticatedRequest;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\UserMovieListController;
+use App\Http\Controllers\Api\UserMovieStatsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -36,6 +37,7 @@ Route::name('api.')->group(function () {
     });
     Route::name('my-movies.')->middleware('auth:sanctum')->group(function () {
             Route::get('my-movies', [UserMovieListController::class, 'index'])->name('index');
+            Route::get('my-movies/stats', [UserMovieStatsController::class, 'show'])->name('stats');
             Route::post('my-movies', [UserMovieListController::class, 'store'])->name('store');
             Route::patch('my-movies/{id}', [UserMovieListController::class, 'update'])->name('update');
             Route::delete('my-movies/{id}', [UserMovieListController::class, 'destroy'])->name('destroy');
