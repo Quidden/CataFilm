@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -45,5 +46,23 @@ class UserMovieList extends Model
     public function movie()
     {
         return $this->belongsTo(Movie::class);
+    }
+
+    public function scopeCompleted(Builder $query): Builder
+    {
+        return $query->where('status', self::STATUS_COMPLETED);
+    }
+
+    public function scopeHighestRated(Builder $query): Builder
+    {
+        return $query->whereNotNull('rating')
+            ->orderByDesc('rating');
+    }
+
+    public function scopeByGenre(Builder $query, int $genreId): Builder
+    {
+        return $query->whereHas('movie.genres', fn (Builder $builder) =>
+            $builder->where('genres.id', $genreId)
+        );
     }
 }

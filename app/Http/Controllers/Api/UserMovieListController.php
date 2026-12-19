@@ -14,7 +14,7 @@ class UserMovieListController extends Controller
 {
     public function index(Request $request)
     {
-        $movies = UserMovieList::with('movie')
+        $movies = UserMovieList::with('movie.genres')
             ->where('user_id', $request->user()->id)
             ->latest()
             ->get();
@@ -29,7 +29,7 @@ class UserMovieListController extends Controller
                 'user_id' => $request->user()->id,
             ]);
         });
-        return new UserMovieListResource($movie->load('movie'));
+        return new UserMovieListResource($movie->load('movie.genres'));
     }
 
     public function update(UpdateUserMovieRequest $request, int $id)
@@ -41,7 +41,7 @@ class UserMovieListController extends Controller
             $entry->update($request->validated());
             return $entry;
         });
-        return new UserMovieListResource($movie->load('movie'));
+        return new UserMovieListResource($movie->load('movie.genres'));
     }
 
     public function destroy(Request $request, int $id)
@@ -70,6 +70,6 @@ class UserMovieListController extends Controller
             ]);
             return $entry->fresh();
         });
-        return new UserMovieListResource($movie->load('movie'));
+        return new UserMovieListResource($movie->load('movie.genres'));
     }
 }
