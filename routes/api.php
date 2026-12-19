@@ -26,7 +26,7 @@ Route::name('api.')->group(function () {
 
     Route::name('movies.')->group(function () {
         Route::get('movies', [MovieController::class, 'getMovieList'])->name('list');
-        Route::get('movies/{id}', [MovieController::class, 'getMovie'])->name('get');
+        Route::get('movies/{tmdbId}', [MovieController::class, 'getMovie'])->name('get');
     });
     Route::name('AUTH.')->middleware(LogAuthenticatedRequest::class)->group(function () {
         Route::post('register', [AuthController::class, 'register'])->name('register');

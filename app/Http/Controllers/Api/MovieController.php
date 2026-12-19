@@ -7,12 +7,17 @@ use App\Http\Requests\Api\MovieListRequest;
 use App\Http\Resources\Api\MovieResource;
 use App\Http\Resources\Api\MoviesCollection;
 use App\Models\Movie;
+use App\Services\Movies\MovieCatalogService;
 
 class MovieController extends Controller
 {
     protected const FILTER_LIMIT = 20;
 
     protected const FILTER_OFFSET = 0;
+
+    public function __construct(private MovieCatalogService $catalog)
+    {
+    }
 
     /**
      * @OA\Get(
@@ -74,13 +79,14 @@ class MovieController extends Controller
 
     /**
      * @OA\Get(
-     *     path="/api/movies/{id}",
+     *     path="/api/movies/{tmdbId}",
      *     tags={"Movies"},
-     *     summary="Get a single movie by id",
+     *     summary="Get a single movie by its TMDb id, fetching and caching it from TMDb if it isn't cached locally yet (or the cached copy is stale)",
      *     @OA\Parameter(
-     *         name="id",
+     *         name="tmdbId",
      *         in="path",
      *         required=true,
+     *         description="The movie's TMDb id (not the local database id)",
      *         @OA\Schema(type="integer")
      *     ),
      *     @OA\Response(
@@ -92,15 +98,14 @@ class MovieController extends Controller
      *     ),
      *     @OA\Response(
      *         response=404,
-     *         description="Movie not found"
+     *         description="Movie not found on TMDb"
      *     )
      * )
      */
-    public function getMovie(int $id)
+    public function getMovie(int $tmdbId)
     {
-        $movie = Movie::withCount('reviews')
-            ->with('genres')
-            ->findOrFail($id);
+        $movie = $this->catalog->findOrFetch($tmdbId);
+        $movie->loadCount('reviews');
 
         return new MovieResource($movie);
     }

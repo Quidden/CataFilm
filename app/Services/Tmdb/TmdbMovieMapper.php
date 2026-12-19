@@ -17,14 +17,17 @@ class TmdbMovieMapper
             'tagline' => $data['tagline'] ?? null,
             'overview' => $data['overview'] ?? null,
             'release_date' => $data['release_date'] ?? null,
-            'runtime' => $data['runtime'] ?? null,
+            'runtime_minutes' => $data['runtime'] ?? null,
             'poster_path' => $data['poster_path'] ?? null,
             'backdrop_path' => $data['backdrop_path'] ?? null,
-            'vote_average' => isset($data['vote_average'])
+            'tmdb_vote_average' => isset($data['vote_average'])
                 ? (float) $data['vote_average']
                 : null,
             'genres' => array_map(
-                fn (array $genre) => $genre['name'],
+                fn (array $genre) => [
+                    'tmdb_genre_id' => (int) $genre['id'],
+                    'name' => $genre['name'],
+                ],
                 $data['genres'] ?? []
             ),
             'budget' => isset($data['budget'])

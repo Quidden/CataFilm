@@ -14,13 +14,14 @@ class TmdbClient
         $this->baseUrl = (string) config('services.tmdb.base_url', '');
         $this->token = (string) config('services.tmdb.token', '');
         $this->mapper = $mapper;
-        if (empty($this->token)) {
-            throw new RuntimeException('TMDb API token is not configured.');
-        }
     }
 
     private function get(string $endpoint, array $params = []): array
     {
+        if (empty($this->token)) {
+            throw new RuntimeException('TMDb API token is not configured.');
+        }
+
         $response = Http::withToken($this->token)
             ->acceptJson()
             ->timeout(15)

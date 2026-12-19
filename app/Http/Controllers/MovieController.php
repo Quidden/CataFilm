@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Movies\MovieCatalogService;
 use App\Services\Tmdb\TmdbClient;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -105,7 +106,7 @@ class MovieController extends Controller
                     }
 
                     if ($ratingFrom !== null || $ratingTo !== null) {
-                        $voteAverage = $movie['vote_average'] ?? null;
+                        $voteAverage = $movie['tmdb_vote_average'] ?? null;
                         if ($voteAverage === null) {
                             return false;
                         }
@@ -180,9 +181,9 @@ class MovieController extends Controller
         ));
     }
 
-    public function show(int $movieId, TmdbClient $tmdb): View
+    public function show(int $movieId, MovieCatalogService $catalog): View
     {
-        $movie = $tmdb->getMovieDetails($movieId);
+        $movie = $catalog->findOrFetch($movieId);
         return view('movie-details', compact('movie'));
     }
 }

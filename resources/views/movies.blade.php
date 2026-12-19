@@ -229,8 +229,8 @@
                                         </p>
                                         <p class="text-warning small mb-0 mt-auto">
                                             ★
-                                            {{ $movie['vote_average'] !== null
-                                                ? number_format($movie['vote_average'], 1) . ' / 10'
+                                            {{ $movie['tmdb_vote_average'] !== null
+                                                ? number_format($movie['tmdb_vote_average'], 1) . ' / 10'
                                                 : 'N/A' }}
                                         </p>
                                     </div>

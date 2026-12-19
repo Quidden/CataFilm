@@ -15,10 +15,17 @@ class Movie extends Model
         'title',
         'original_title',
         'overview',
+        'tagline',
         'release_date',
         'runtime_minutes',
         'poster_path',
+        'backdrop_path',
         'tmdb_vote_average',
+        'budget',
+        'revenue',
+        'status',
+        'original_language',
+        'production_countries',
         'cached_until',
     ];
 
@@ -26,6 +33,7 @@ class Movie extends Model
     protected $casts = [
         'release_date' => 'date',
         'cached_until' => 'datetime',
+        'production_countries' => 'array',
     ];
 
     public function isRefreshNeeded(): bool
