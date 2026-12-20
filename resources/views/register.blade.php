@@ -1,9 +1,6 @@
 @extends('layouts.layout')
 
 @section('content')
-    <img src="{{ asset('images/film-catalog.png') }}" alt="Background" class="side-bg half-transparent-left">
-    <img src="{{ asset('images/film-catalog.png') }}" alt="Background" class="side-bg half-transparent-right">
-
     <div class="container d-flex flex-column justify-content-center align-items-center login-wrapper">
 
         <p class="login-line text-center mb-4">
@@ -13,22 +10,35 @@
         <div class="login-card rounded-2">
             <h2 class="text-center mb-4">Sign Up</h2>
 
-            <form method="POST" action="{{ url('/register') }}">
+            <form method="POST" action="{{ route('register') }}">
                 @csrf
+
+                @if ($errors->any())
+                    <div class="alert alert-danger rounded-0 small py-2 mb-3">
+                        <ul class="mb-0 ps-3">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
 
                 <div class="mb-3">
                     <label for="username" class="form-label">Username</label>
-                    <input type="text" class="form-control login-input" id="username" name="username" required>
+                    <input type="text" class="form-control login-input @error('username') is-invalid @enderror"
+                        id="username" name="username" value="{{ old('username') }}" required>
                 </div>
 
                 <div class="mb-3">
                     <label for="email" class="form-label">Email</label>
-                    <input type="email" class="form-control login-input" id="email" name="email" required>
+                    <input type="email" class="form-control login-input @error('email') is-invalid @enderror"
+                        id="email" name="email" value="{{ old('email') }}" required>
                 </div>
 
                 <div class="mb-3">
                     <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control login-input" id="password" name="password" required>
+                    <input type="password" class="form-control login-input @error('password') is-invalid @enderror"
+                        id="password" name="password" required>
                 </div>
 
                 <div class="mb-5">

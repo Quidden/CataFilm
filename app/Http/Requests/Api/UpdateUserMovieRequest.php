@@ -33,6 +33,11 @@ class UpdateUserMovieRequest extends FormRequest
                 'nullable',
                 'date',
             ],
+            'rewatch_count' => [
+                'sometimes',
+                'integer',
+                'min:0',
+            ],
         ];
     }
 }

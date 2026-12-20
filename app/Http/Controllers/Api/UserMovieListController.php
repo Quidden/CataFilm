@@ -29,7 +29,8 @@ class UserMovieListController extends Controller
                 'user_id' => $request->user()->id,
             ]);
         });
-        return new UserMovieListResource($movie->load('movie.genres'));
+        return (new UserMovieListResource($movie->load('movie.genres')))
+            ->additional(['catafilm_rating' => $this->movieAverageRating($movie->movie_id)]);
     }
 
     public function update(UpdateUserMovieRequest $request, int $id)
@@ -41,19 +42,23 @@ class UserMovieListController extends Controller
             $entry->update($request->validated());
             return $entry;
         });
-        return new UserMovieListResource($movie->load('movie.genres'));
+        return (new UserMovieListResource($movie->load('movie.genres')))
+            ->additional(['catafilm_rating' => $this->movieAverageRating($movie->movie_id)]);
     }
 
     public function destroy(Request $request, int $id)
     {
-        DB::transaction(function () use ($request, $id) {
+        $movieId = DB::transaction(function () use ($request, $id) {
             $entry = UserMovieList::where('user_id', $request->user()->id)
                 ->lockForUpdate()
                 ->findOrFail($id);
+            $movieId = $entry->movie_id;
             $entry->delete();
+            return $movieId;
         });
         return response()->json([
             'message' => 'Movie removed from your list.',
+            'catafilm_rating' => $this->movieAverageRating($movieId),
         ]);
     }
 
@@ -70,6 +75,16 @@ class UserMovieListController extends Controller
             ]);
             return $entry->fresh();
         });
-        return new UserMovieListResource($movie->load('movie.genres'));
+        return (new UserMovieListResource($movie->load('movie.genres')))
+            ->additional(['catafilm_rating' => $this->movieAverageRating($movie->movie_id)]);
+    }
+
+    private function movieAverageRating(int $movieId): ?float
+    {
+        $avg = UserMovieList::where('movie_id', $movieId)
+            ->whereNotNull('rating')
+            ->avg('rating');
+
+        return $avg !== null ? round((float) $avg, 1) : null;
     }
 }

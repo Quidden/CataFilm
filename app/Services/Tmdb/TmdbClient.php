@@ -62,17 +62,6 @@ class TmdbClient
         return $this->mapper->mapGenres($data);
     }
 
-    public function getPopularMovies(array $params = []): array
-    {
-        $data = $this->get('movie/popular', $params);
-        return [
-            'page' => $data['page'] ?? 1,
-            'results' => $this->mapper->mapMovies($data),
-            'total_pages' => $data['total_pages'] ?? 0,
-            'total_results' => $data['total_results'] ?? 0,
-        ];
-    }
-
     public function discoverMovies(array $params = []): array
     {
         $data = $this->get('discover/movie', $params);

@@ -1,17 +1,14 @@
 @extends('layouts.layout')
 @section('content')
 
-    <img src="{{ asset('images/film-catalog.png') }}" alt="Background" class="side-bg half-transparent-left">
-    <img src="{{ asset('images/film-catalog.png') }}" alt="Background" class="side-bg half-transparent-right">
     <div class="container-fluid px-3 px-lg-4 px-xl-5">
         <div class="row g-4 align-items-start">
-            <!-- Search, sorting, filters, genres sidebar -->
-            <aside class="col-12 col-lg-3 col-xl-2 pt-4 sticky-lg-top" style="top: 1.5rem; z-index: 1;">
-                <div class="card text-white border-secondary rounded-0" style="background-color: rgba(10, 15, 15, 0.75); max-height: calc(100vh - 3rem); overflow-y: auto;">
-                    <div class="card-body">
-                        <h5 class="card-title text-white mb-3">Filters &amp; Sort</h5>
+            <aside class="col-12 col-lg-3 col-xl-2 pt-3 sticky-lg-top" style="top: 1rem; z-index: 1;">
+                <div class="card text-white border-secondary rounded-0" style="background-color: rgba(10, 15, 15, 0.75); max-height: calc(100vh - 2rem); overflow-y: auto;">
+                    <div class="card-body py-2 px-3">
+                        <h5 class="card-title text-white mb-2">Filters &amp; Sort</h5>
 
-                        <form method="GET" action="{{ route('movies.index') }}" class="d-flex flex-column gap-3">
+                        <form method="GET" action="{{ route('movies.index') }}" class="d-flex flex-column gap-2">
                             @if ($selectedGenre)
                                 <input type="hidden" name="genre" value="{{ $selectedGenre }}">
                             @endif
@@ -133,9 +130,9 @@
                             </div>
                         </form>
 
-                        <hr class="border-secondary my-4">
+                        <hr class="border-secondary my-2">
 
-                        <h5 class="card-title text-white mb-3">Genres</h5>
+                        <h5 class="card-title text-white mb-2">Genres</h5>
 
                         <div class="row row-cols-2 g-1">
                             <div class="col">
@@ -147,7 +144,7 @@
                                         'rating_from' => $ratingFrom,
                                         'rating_to' => $ratingTo,
                                     ], fn ($value) => $value !== null && $value !== '')) }}"
-                                    class="btn btn-sm w-100 text-start text-truncate {{ !$selectedGenre && $searchQuery === '' ? 'btn-light text-dark fw-semibold' : 'btn-outline-secondary text-light border-0' }}"
+                                    class="btn btn-sm py-1 px-2 w-100 text-start text-truncate {{ !$selectedGenre && $searchQuery === '' ? 'btn-light text-dark fw-semibold' : 'btn-outline-secondary text-light border-0' }}"
                                     title="All Genres"
                                 >
                                     All Genres
@@ -165,7 +162,7 @@
                                             'rating_from' => $ratingFrom,
                                             'rating_to' => $ratingTo,
                                         ], fn ($value) => $value !== null && $value !== '')) }}"
-                                        class="btn btn-sm w-100 text-start text-truncate {{ $selectedGenre === $genre['tmdb_id'] && $searchQuery === '' ? 'btn-light text-dark fw-semibold' : 'btn-outline-secondary text-light border-0' }}"
+                                        class="btn btn-sm py-1 px-2 w-100 text-start text-truncate {{ $selectedGenre === $genre['tmdb_id'] && $searchQuery === '' ? 'btn-light text-dark fw-semibold' : 'btn-outline-secondary text-light border-0' }}"
                                         title="{{ $genre['name'] }}"
                                     >
                                         {{ $genre['name'] }}
@@ -177,7 +174,6 @@
                 </div>
             </aside>
 
-            {{-- Main content --}}
             <div class="col-12 col-lg-9 col-xl-8">
                 <div class="main-center-block movies-film-block rounded-0 mx-auto">
                 <div class="d-flex justify-content-between align-items-center mb-4">

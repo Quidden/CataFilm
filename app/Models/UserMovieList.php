@@ -50,13 +50,13 @@ class UserMovieList extends Model
 
     public function scopeCompleted(Builder $query): Builder
     {
-        return $query->where('status', self::STATUS_COMPLETED);
+        return $query->where($query->qualifyColumn('status'), self::STATUS_COMPLETED);
     }
 
     public function scopeHighestRated(Builder $query): Builder
     {
-        return $query->whereNotNull('rating')
-            ->orderByDesc('rating');
+        return $query->whereNotNull($query->qualifyColumn('rating'))
+            ->orderByDesc($query->qualifyColumn('rating'));
     }
 
     public function scopeByGenre(Builder $query, int $genreId): Builder

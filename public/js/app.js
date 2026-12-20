@@ -5175,8 +5175,36 @@ module.exports = {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _bootstrap__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
+/* harmony import */ var _movie_details__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./movie-details */ "./resources/js/movie-details.js");
+/* harmony import */ var _movie_details__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_movie_details__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _profile__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./profile */ "./resources/js/profile.js");
+/* harmony import */ var _profile__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_profile__WEBPACK_IMPORTED_MODULE_2__);
 
 __webpack_require__(/*! bootstrap */ "./node_modules/bootstrap/dist/js/bootstrap.esm.js");
+
+
+function initSpoilers() {
+  document.querySelectorAll('.spoiler-text').forEach(function (el) {
+    var reveal = function reveal() {
+      el.classList.add('is-revealed');
+      el.removeAttribute('role');
+      el.removeAttribute('tabindex');
+      el.removeAttribute('title');
+    };
+    el.addEventListener('click', reveal);
+    el.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        reveal();
+      }
+    });
+  });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSpoilers);
+} else {
+  initSpoilers();
+}
 
 /***/ }),
 
@@ -5222,6 +5250,1166 @@ window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 //     cluster: process.env.MIX_PUSHER_APP_CLUSTER,
 //     forceTLS: true
 // });
+
+/***/ }),
+
+/***/ "./resources/js/movie-details.js":
+/*!***************************************!*\
+  !*** ./resources/js/movie-details.js ***!
+  \***************************************/
+/***/ (() => {
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function initMovieDetails() {
+  var _document$querySelect, _config$entryId, _config$activeStatus, _config$rewatchedCoun, _config$selectedRatin;
+  var configEl = document.getElementById('movie-details-config');
+  if (!configEl) {
+    return;
+  }
+  var config;
+  try {
+    config = JSON.parse(configEl.textContent || '{}');
+  } catch (error) {
+    return;
+  }
+  var isAuthenticated = Boolean(config.isAuthenticated);
+  var loginUrl = config.loginUrl || '/login';
+  var csrfToken = config.csrfToken || '';
+  var apiToken = ((_document$querySelect = document.querySelector('meta[name="api-token"]')) === null || _document$querySelect === void 0 ? void 0 : _document$querySelect.content) || '';
+  var apiMyMoviesUrl = config.apiMyMoviesUrl || '/api/my-movies';
+  var movieInternalId = config.movieInternalId;
+  var createCollectionUrl = config.createCollectionUrl || '';
+  var toggleCollectionUrlTemplate = config.toggleCollectionUrlTemplate || '';
+  var statusButtons = document.querySelectorAll('.movie-status-btn');
+  var statusLabels = document.querySelectorAll('.movie-status-label');
+  var rewatchedControl = document.getElementById('rewatched-control');
+  var rewatchedCountEl = document.getElementById('rewatched-count');
+  var rewatchedMinus = document.getElementById('rewatched-minus');
+  var rewatchedPlus = document.getElementById('rewatched-plus');
+  var collectionBtn = document.getElementById('add-to-collection-btn');
+  var collectionIcon = document.getElementById('add-to-collection-icon');
+  var collectionText = document.getElementById('add-to-collection-text');
+  var collectionsModal = document.getElementById('collections-modal');
+  var collectionsModalClose = document.getElementById('collections-modal-close');
+  var collectionsModalList = document.getElementById('collections-modal-list');
+  var collectionsEmptyMsg = document.getElementById('collections-empty-msg');
+  var collectionsErrorEl = document.getElementById('collections-modal-error');
+  var toggleCreateCollectionBtn = document.getElementById('toggle-create-collection-btn');
+  var createCollectionForm = document.getElementById('create-collection-form');
+  var cancelCreateCollectionBtn = document.getElementById('cancel-create-collection-btn');
+  var newCollectionNameInput = document.getElementById('new-collection-name');
+  var newCollectionDescInput = document.getElementById('new-collection-description');
+  var createCollectionSubmit = document.getElementById('create-collection-submit');
+  var rateStarsContainer = document.getElementById('rate-stars');
+  var rateStars = document.querySelectorAll('.rate-star');
+  var catafilmRatingEl = document.getElementById('catafilm-rating-value');
+  var entryId = (_config$entryId = config.entryId) !== null && _config$entryId !== void 0 ? _config$entryId : null;
+  var activeStatus = (_config$activeStatus = config.activeStatus) !== null && _config$activeStatus !== void 0 ? _config$activeStatus : null;
+  var rewatchedCount = Number((_config$rewatchedCoun = config.rewatchedCount) !== null && _config$rewatchedCoun !== void 0 ? _config$rewatchedCoun : 0);
+  var inCollection = Boolean(config.inCollection);
+  var selectedRating = Number((_config$selectedRatin = config.selectedRating) !== null && _config$selectedRatin !== void 0 ? _config$selectedRatin : 0);
+  var hoverRating = 0;
+  var lastConfirmedState = {
+    entry_id: entryId,
+    status: activeStatus,
+    rewatch_count: rewatchedCount,
+    rating: selectedRating
+  };
+  var latestRequestId = 0;
+  var requestQueue = Promise.resolve();
+  function todayIsoDate() {
+    var now = new Date();
+    var year = now.getFullYear();
+    var month = String(now.getMonth() + 1).padStart(2, '0');
+    var day = String(now.getDate()).padStart(2, '0');
+    return "".concat(year, "-").concat(month, "-").concat(day);
+  }
+  function apiHeaders() {
+    var hasBody = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+    var headers = {
+      'Accept': 'application/json',
+      'Authorization': "Bearer ".concat(apiToken)
+    };
+    if (hasBody) {
+      headers['Content-Type'] = 'application/json';
+    }
+    return headers;
+  }
+  function renderCollectionButton() {
+    collectionText.textContent = inCollection ? 'Show in Collections' : 'Add to Collection';
+    collectionIcon.classList.toggle('d-none', inCollection);
+    collectionBtn.classList.toggle('btn-light', inCollection);
+    collectionBtn.classList.toggle('text-dark', inCollection);
+    collectionBtn.classList.toggle('btn-outline-light', !inCollection);
+  }
+  function showCollectionError(message) {
+    if (!message) {
+      collectionsErrorEl.classList.add('d-none');
+      collectionsErrorEl.textContent = '';
+      return;
+    }
+    collectionsErrorEl.textContent = message;
+    collectionsErrorEl.classList.remove('d-none');
+  }
+  function openCollectionsModal() {
+    if (!isAuthenticated) {
+      window.location.href = loginUrl;
+      return;
+    }
+    showCollectionError('');
+    collectionsModal.classList.remove('d-none');
+    collectionsModal.classList.add('d-flex');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCollectionsModal() {
+    collectionsModal.classList.add('d-none');
+    collectionsModal.classList.remove('d-flex');
+    document.body.style.overflow = '';
+  }
+  function formatMovieCount(count) {
+    return "".concat(count, " ").concat(count === 1 ? 'movie' : 'movies');
+  }
+  function bindCollectionItem(btn) {
+    btn.addEventListener('click', /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+      var collectionId, url, response, data, isIncluded, checkEl, countEl, _data$movies_count;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.p = _context.n) {
+          case 0:
+            collectionId = btn.dataset.collectionId;
+            url = toggleCollectionUrlTemplate.replace('/collections/0/toggle', "/collections/".concat(collectionId, "/toggle"));
+            showCollectionError('');
+            btn.disabled = true;
+            _context.p = 1;
+            _context.n = 2;
+            return fetch(url, {
+              method: 'POST',
+              headers: {
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': csrfToken
+              }
+            });
+          case 2:
+            response = _context.v;
+            if (!(response.status === 401)) {
+              _context.n = 3;
+              break;
+            }
+            window.location.href = loginUrl;
+            return _context.a(2);
+          case 3:
+            if (response.ok) {
+              _context.n = 4;
+              break;
+            }
+            showCollectionError('Could not update collection.');
+            return _context.a(2);
+          case 4:
+            _context.n = 5;
+            return response.json();
+          case 5:
+            data = _context.v;
+            isIncluded = Boolean(data.contains_movie);
+            btn.classList.toggle('is-in-collection', isIncluded);
+            checkEl = btn.querySelector('.collection-check-mark');
+            if (checkEl) {
+              checkEl.textContent = isIncluded ? '✓' : '+';
+            }
+            countEl = btn.querySelector('.collection-movie-count');
+            if (countEl) {
+              countEl.textContent = formatMovieCount(Number((_data$movies_count = data.movies_count) !== null && _data$movies_count !== void 0 ? _data$movies_count : 0));
+            }
+            inCollection = Boolean(data.in_any_collection);
+            renderCollectionButton();
+          case 6:
+            _context.p = 6;
+            btn.disabled = false;
+            return _context.f(6);
+          case 7:
+            return _context.a(2);
+        }
+      }, _callee, null, [[1,, 6, 7]]);
+    })));
+  }
+  function createCollectionItemElement(collection) {
+    var _collection$movies_co;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn text-start border border-secondary rounded-0 p-2 px-3 text-white d-flex align-items-center justify-content-between gap-2 collection-item-btn is-in-collection';
+    btn.dataset.collectionId = String(collection.id);
+    var left = document.createElement('div');
+    left.className = 'd-flex align-items-center gap-2 text-truncate';
+    var check = document.createElement('span');
+    check.className = 'collection-check-mark fw-semibold';
+    check.style.width = '16px';
+    check.textContent = '✓';
+    var name = document.createElement('span');
+    name.className = 'text-truncate';
+    name.textContent = collection.name;
+    left.appendChild(check);
+    left.appendChild(name);
+    var count = document.createElement('span');
+    count.className = 'small text-secondary flex-shrink-0 collection-movie-count';
+    count.textContent = formatMovieCount(Number((_collection$movies_co = collection.movies_count) !== null && _collection$movies_co !== void 0 ? _collection$movies_co : 1));
+    btn.appendChild(left);
+    btn.appendChild(count);
+    bindCollectionItem(btn);
+    return btn;
+  }
+  function renderStatus() {
+    statusButtons.forEach(function (btn) {
+      var isActive = btn.dataset.status === activeStatus;
+      btn.classList.toggle('btn-light', isActive);
+      btn.classList.toggle('text-dark', isActive);
+      btn.classList.toggle('fw-semibold', isActive);
+      btn.classList.toggle('btn-outline-light', !isActive);
+    });
+    statusLabels.forEach(function (label) {
+      var isActive = label.dataset.statusLabel === activeStatus;
+      label.classList.toggle('fw-semibold', isActive);
+    });
+    var showRewatched = activeStatus === 'completed';
+    rewatchedControl.classList.toggle('d-none', !showRewatched);
+    rewatchedControl.classList.toggle('d-flex', showRewatched);
+  }
+  function renderRewatched() {
+    rewatchedCountEl.textContent = String(rewatchedCount);
+    rewatchedMinus.disabled = rewatchedCount <= 0;
+  }
+  function renderRating(value) {
+    rateStars.forEach(function (starBtn) {
+      var starValue = Number(starBtn.dataset.rateValue);
+      starBtn.classList.toggle('is-active', value >= starValue);
+    });
+  }
+  function renderAll() {
+    renderStatus();
+    renderRewatched();
+    renderRating(hoverRating || selectedRating);
+  }
+  function updateCatafilmRating(rating) {
+    if (!catafilmRatingEl) {
+      return;
+    }
+    catafilmRatingEl.textContent = rating !== null && rating !== undefined ? "".concat(Number(rating).toFixed(1), " / 10") : 'N/A';
+  }
+  function applyServerState(data) {
+    var _data$entry_id, _data$status, _data$rewatch_count, _data$rating;
+    entryId = (_data$entry_id = data.entry_id) !== null && _data$entry_id !== void 0 ? _data$entry_id : null;
+    activeStatus = (_data$status = data.status) !== null && _data$status !== void 0 ? _data$status : null;
+    rewatchedCount = Number((_data$rewatch_count = data.rewatch_count) !== null && _data$rewatch_count !== void 0 ? _data$rewatch_count : 0);
+    selectedRating = Number((_data$rating = data.rating) !== null && _data$rating !== void 0 ? _data$rating : 0);
+    lastConfirmedState = {
+      entry_id: entryId,
+      status: activeStatus,
+      rewatch_count: rewatchedCount,
+      rating: selectedRating
+    };
+    renderAll();
+    if (Object.prototype.hasOwnProperty.call(data, 'catafilm_rating')) {
+      updateCatafilmRating(data.catafilm_rating);
+    }
+  }
+  function extractResourceState(json) {
+    var _json$data, _item$id, _item$status, _item$rewatch_count, _item$rating;
+    var item = (_json$data = json.data) !== null && _json$data !== void 0 ? _json$data : json;
+    return _objectSpread({
+      entry_id: (_item$id = item.id) !== null && _item$id !== void 0 ? _item$id : null,
+      status: (_item$status = item.status) !== null && _item$status !== void 0 ? _item$status : null,
+      rewatch_count: Number((_item$rewatch_count = item.rewatch_count) !== null && _item$rewatch_count !== void 0 ? _item$rewatch_count : 0),
+      rating: Number((_item$rating = item.rating) !== null && _item$rating !== void 0 ? _item$rating : 0)
+    }, Object.prototype.hasOwnProperty.call(json, 'catafilm_rating') ? {
+      catafilm_rating: json.catafilm_rating
+    } : {});
+  }
+  function sendApiJson(_x, _x2) {
+    return _sendApiJson.apply(this, arguments);
+  }
+  function _sendApiJson() {
+    _sendApiJson = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8(url, method) {
+      var body,
+        options,
+        response,
+        json,
+        _args8 = arguments;
+      return _regenerator().w(function (_context8) {
+        while (1) switch (_context8.n) {
+          case 0:
+            body = _args8.length > 2 && _args8[2] !== undefined ? _args8[2] : null;
+            options = {
+              method: method,
+              headers: apiHeaders(body !== null)
+            };
+            if (body !== null) {
+              options.body = JSON.stringify(body);
+            }
+            _context8.n = 1;
+            return fetch(url, options);
+          case 1:
+            response = _context8.v;
+            if (!(response.status === 401)) {
+              _context8.n = 2;
+              break;
+            }
+            window.location.href = loginUrl;
+            return _context8.a(2, {
+              unauthorized: true
+            });
+          case 2:
+            if (response.ok) {
+              _context8.n = 3;
+              break;
+            }
+            return _context8.a(2, {
+              ok: false
+            });
+          case 3:
+            _context8.n = 4;
+            return response.json();
+          case 4:
+            json = _context8.v;
+            return _context8.a(2, {
+              ok: true,
+              json: json
+            });
+        }
+      }, _callee8);
+    }));
+    return _sendApiJson.apply(this, arguments);
+  }
+  function queueApiAction(optimisticUpdater, executor) {
+    if (!isAuthenticated) {
+      window.location.href = loginUrl;
+      return;
+    }
+    if (typeof optimisticUpdater === 'function') {
+      optimisticUpdater();
+      renderAll();
+    }
+    var requestId = ++latestRequestId;
+    requestQueue = requestQueue.then(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+      var _nextState$entry_id, _nextState$status, _nextState$rewatch_co, _nextState$rating, result, nextState, _t;
+      return _regenerator().w(function (_context2) {
+        while (1) switch (_context2.p = _context2.n) {
+          case 0:
+            _context2.p = 0;
+            _context2.n = 1;
+            return executor();
+          case 1:
+            result = _context2.v;
+            if (!(!result || result.unauthorized)) {
+              _context2.n = 2;
+              break;
+            }
+            return _context2.a(2);
+          case 2:
+            if (result.ok) {
+              _context2.n = 3;
+              break;
+            }
+            if (requestId === latestRequestId) {
+              applyServerState(lastConfirmedState);
+            }
+            return _context2.a(2);
+          case 3:
+            nextState = result.state;
+            entryId = (_nextState$entry_id = nextState.entry_id) !== null && _nextState$entry_id !== void 0 ? _nextState$entry_id : null;
+            lastConfirmedState = {
+              entry_id: entryId,
+              status: (_nextState$status = nextState.status) !== null && _nextState$status !== void 0 ? _nextState$status : null,
+              rewatch_count: Number((_nextState$rewatch_co = nextState.rewatch_count) !== null && _nextState$rewatch_co !== void 0 ? _nextState$rewatch_co : 0),
+              rating: Number((_nextState$rating = nextState.rating) !== null && _nextState$rating !== void 0 ? _nextState$rating : 0)
+            };
+            if (requestId === latestRequestId) {
+              applyServerState(nextState);
+            } else if (Object.prototype.hasOwnProperty.call(nextState, 'catafilm_rating')) {
+              updateCatafilmRating(nextState.catafilm_rating);
+            }
+            _context2.n = 5;
+            break;
+          case 4:
+            _context2.p = 4;
+            _t = _context2.v;
+            if (requestId === latestRequestId) {
+              applyServerState(lastConfirmedState);
+            }
+          case 5:
+            return _context2.a(2);
+        }
+      }, _callee2, null, [[0, 4]]);
+    })));
+  }
+  statusButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var clickedStatus = btn.dataset.status;
+      var nextStatus = activeStatus === clickedStatus ? null : clickedStatus;
+      queueApiAction(function () {
+        activeStatus = nextStatus;
+        if (nextStatus === null) {
+          rewatchedCount = 0;
+          selectedRating = 0;
+          hoverRating = 0;
+        }
+      }, /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+        var _res, _payload, _res2, payload, res;
+        return _regenerator().w(function (_context3) {
+          while (1) switch (_context3.n) {
+            case 0:
+              if (!(nextStatus === null)) {
+                _context3.n = 4;
+                break;
+              }
+              if (!(entryId === null)) {
+                _context3.n = 1;
+                break;
+              }
+              return _context3.a(2, {
+                ok: true,
+                state: {
+                  entry_id: null,
+                  status: null,
+                  rewatch_count: 0,
+                  rating: 0
+                }
+              });
+            case 1:
+              _context3.n = 2;
+              return sendApiJson("".concat(apiMyMoviesUrl, "/").concat(entryId), 'DELETE');
+            case 2:
+              _res = _context3.v;
+              if (_res.ok) {
+                _context3.n = 3;
+                break;
+              }
+              return _context3.a(2, _res);
+            case 3:
+              return _context3.a(2, {
+                ok: true,
+                state: {
+                  entry_id: null,
+                  status: null,
+                  rewatch_count: 0,
+                  rating: 0,
+                  catafilm_rating: _res.json.catafilm_rating
+                }
+              });
+            case 4:
+              if (!(entryId === null)) {
+                _context3.n = 6;
+                break;
+              }
+              _payload = _objectSpread({
+                movie_id: movieInternalId,
+                status: nextStatus
+              }, nextStatus === 'completed' ? {
+                watched_at: todayIsoDate()
+              } : {});
+              _context3.n = 5;
+              return sendApiJson(apiMyMoviesUrl, 'POST', _payload);
+            case 5:
+              _res2 = _context3.v;
+              return _context3.a(2, _res2.ok ? {
+                ok: true,
+                state: extractResourceState(_res2.json)
+              } : _res2);
+            case 6:
+              payload = _objectSpread({
+                status: nextStatus
+              }, nextStatus === 'completed' ? {
+                watched_at: todayIsoDate()
+              } : {});
+              _context3.n = 7;
+              return sendApiJson("".concat(apiMyMoviesUrl, "/").concat(entryId), 'PATCH', payload);
+            case 7:
+              res = _context3.v;
+              return _context3.a(2, res.ok ? {
+                ok: true,
+                state: extractResourceState(res.json)
+              } : res);
+          }
+        }, _callee3);
+      })));
+    });
+  });
+  rewatchedPlus.addEventListener('click', function () {
+    queueApiAction(function () {
+      activeStatus = 'completed';
+      rewatchedCount += 1;
+    }, /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
+      var _created$json$data$id, _created$json$data, created, res;
+      return _regenerator().w(function (_context4) {
+        while (1) switch (_context4.n) {
+          case 0:
+            if (!(entryId === null)) {
+              _context4.n = 3;
+              break;
+            }
+            _context4.n = 1;
+            return sendApiJson(apiMyMoviesUrl, 'POST', {
+              movie_id: movieInternalId,
+              status: 'completed',
+              watched_at: todayIsoDate()
+            });
+          case 1:
+            created = _context4.v;
+            if (created.ok) {
+              _context4.n = 2;
+              break;
+            }
+            return _context4.a(2, created);
+          case 2:
+            entryId = (_created$json$data$id = (_created$json$data = created.json.data) === null || _created$json$data === void 0 ? void 0 : _created$json$data.id) !== null && _created$json$data$id !== void 0 ? _created$json$data$id : null;
+          case 3:
+            _context4.n = 4;
+            return sendApiJson("".concat(apiMyMoviesUrl, "/").concat(entryId, "/rewatch"), 'POST');
+          case 4:
+            res = _context4.v;
+            return _context4.a(2, res.ok ? {
+              ok: true,
+              state: extractResourceState(res.json)
+            } : res);
+        }
+      }, _callee4);
+    })));
+  });
+  rewatchedMinus.addEventListener('click', function () {
+    if (rewatchedCount <= 0) {
+      return;
+    }
+    var targetRewatch = Math.max(0, rewatchedCount - 1);
+    queueApiAction(function () {
+      activeStatus = 'completed';
+      rewatchedCount = targetRewatch;
+    }, /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
+      var res;
+      return _regenerator().w(function (_context5) {
+        while (1) switch (_context5.n) {
+          case 0:
+            if (!(entryId === null)) {
+              _context5.n = 1;
+              break;
+            }
+            return _context5.a(2, {
+              ok: false
+            });
+          case 1:
+            _context5.n = 2;
+            return sendApiJson("".concat(apiMyMoviesUrl, "/").concat(entryId), 'PATCH', {
+              status: 'completed',
+              rewatch_count: targetRewatch
+            });
+          case 2:
+            res = _context5.v;
+            return _context5.a(2, res.ok ? {
+              ok: true,
+              state: extractResourceState(res.json)
+            } : res);
+        }
+      }, _callee5);
+    })));
+  });
+  collectionBtn.addEventListener('click', openCollectionsModal);
+  collectionsModalClose.addEventListener('click', closeCollectionsModal);
+  collectionsModal.addEventListener('click', function (event) {
+    if (event.target === collectionsModal) {
+      closeCollectionsModal();
+    }
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !collectionsModal.classList.contains('d-none')) {
+      closeCollectionsModal();
+    }
+  });
+  collectionsModalList.querySelectorAll('.collection-item-btn').forEach(bindCollectionItem);
+  toggleCreateCollectionBtn.addEventListener('click', function () {
+    toggleCreateCollectionBtn.classList.add('d-none');
+    createCollectionForm.classList.remove('d-none');
+    cancelCreateCollectionBtn.classList.remove('d-none');
+    newCollectionNameInput.focus();
+  });
+  cancelCreateCollectionBtn.addEventListener('click', function () {
+    createCollectionForm.classList.add('d-none');
+    toggleCreateCollectionBtn.classList.remove('d-none');
+    showCollectionError('');
+  });
+  createCollectionForm.addEventListener('submit', /*#__PURE__*/function () {
+    var _ref6 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6(event) {
+      var name, description, response, data, newItem;
+      return _regenerator().w(function (_context6) {
+        while (1) switch (_context6.p = _context6.n) {
+          case 0:
+            event.preventDefault();
+            name = newCollectionNameInput.value.trim();
+            description = newCollectionDescInput.value.trim();
+            if (name) {
+              _context6.n = 1;
+              break;
+            }
+            return _context6.a(2);
+          case 1:
+            showCollectionError('');
+            createCollectionSubmit.disabled = true;
+            _context6.p = 2;
+            _context6.n = 3;
+            return fetch(createCollectionUrl, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': csrfToken
+              },
+              body: JSON.stringify({
+                name: name,
+                description: description
+              })
+            });
+          case 3:
+            response = _context6.v;
+            if (!(response.status === 401)) {
+              _context6.n = 4;
+              break;
+            }
+            window.location.href = loginUrl;
+            return _context6.a(2);
+          case 4:
+            _context6.n = 5;
+            return response.json();
+          case 5:
+            data = _context6.v;
+            if (response.ok) {
+              _context6.n = 6;
+              break;
+            }
+            showCollectionError(data.message || 'Could not create collection.');
+            return _context6.a(2);
+          case 6:
+            newItem = createCollectionItemElement(data.collection);
+            collectionsModalList.prepend(newItem);
+            collectionsEmptyMsg.classList.add('d-none');
+            inCollection = Boolean(data.in_any_collection);
+            renderCollectionButton();
+            createCollectionForm.reset();
+            createCollectionForm.classList.add('d-none');
+            toggleCreateCollectionBtn.classList.remove('d-none');
+          case 7:
+            _context6.p = 7;
+            createCollectionSubmit.disabled = false;
+            return _context6.f(7);
+          case 8:
+            return _context6.a(2);
+        }
+      }, _callee6, null, [[2,, 7, 8]]);
+    }));
+    return function (_x3) {
+      return _ref6.apply(this, arguments);
+    };
+  }());
+  rateStars.forEach(function (starBtn) {
+    var value = Number(starBtn.dataset.rateValue);
+    starBtn.addEventListener('mouseenter', function () {
+      hoverRating = value;
+      renderRating(hoverRating);
+    });
+    starBtn.addEventListener('focus', function () {
+      hoverRating = value;
+      renderRating(hoverRating);
+    });
+    starBtn.addEventListener('click', function () {
+      var nextRating = selectedRating === value ? null : value;
+      queueApiAction(function () {
+        selectedRating = nextRating !== null && nextRating !== void 0 ? nextRating : 0;
+        hoverRating = 0;
+        if (nextRating !== null && activeStatus === null) {
+          activeStatus = 'completed';
+        }
+      }, /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7() {
+        var _res3, res;
+        return _regenerator().w(function (_context7) {
+          while (1) switch (_context7.n) {
+            case 0:
+              if (!(entryId === null)) {
+                _context7.n = 3;
+                break;
+              }
+              if (!(nextRating === null)) {
+                _context7.n = 1;
+                break;
+              }
+              return _context7.a(2, {
+                ok: true,
+                state: {
+                  entry_id: null,
+                  status: null,
+                  rewatch_count: 0,
+                  rating: 0
+                }
+              });
+            case 1:
+              _context7.n = 2;
+              return sendApiJson(apiMyMoviesUrl, 'POST', {
+                movie_id: movieInternalId,
+                status: 'completed',
+                rating: nextRating,
+                watched_at: todayIsoDate()
+              });
+            case 2:
+              _res3 = _context7.v;
+              return _context7.a(2, _res3.ok ? {
+                ok: true,
+                state: extractResourceState(_res3.json)
+              } : _res3);
+            case 3:
+              _context7.n = 4;
+              return sendApiJson("".concat(apiMyMoviesUrl, "/").concat(entryId), 'PATCH', {
+                rating: nextRating
+              });
+            case 4:
+              res = _context7.v;
+              return _context7.a(2, res.ok ? {
+                ok: true,
+                state: extractResourceState(res.json)
+              } : res);
+          }
+        }, _callee7);
+      })));
+    });
+  });
+  rateStarsContainer.addEventListener('mouseleave', function () {
+    hoverRating = 0;
+    renderRating(selectedRating);
+  });
+  renderStatus();
+  renderRewatched();
+  renderRating(selectedRating);
+  renderCollectionButton();
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initMovieDetails);
+} else {
+  initMovieDetails();
+}
+
+/***/ }),
+
+/***/ "./resources/js/profile.js":
+/*!*********************************!*\
+  !*** ./resources/js/profile.js ***!
+  \*********************************/
+/***/ (() => {
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function initProfilePage() {
+  var _document$querySelect;
+  var configEl = document.getElementById('profile-config');
+  if (!configEl) {
+    return;
+  }
+  var config;
+  try {
+    config = JSON.parse(configEl.textContent || '{}');
+  } catch (error) {
+    return;
+  }
+  var tabButtons = document.querySelectorAll('.profile-tab-btn');
+  var tabPanels = document.querySelectorAll('.profile-tab-panel');
+  var collectionsOverview = document.getElementById('collections-overview');
+  var collectionDetailViews = document.querySelectorAll('.collection-detail-view');
+  function showCollectionsOverview() {
+    var updateUrl = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+    if (!collectionsOverview) {
+      return;
+    }
+    collectionsOverview.classList.remove('d-none');
+    collectionDetailViews.forEach(function (view) {
+      return view.classList.add('d-none');
+    });
+    if (updateUrl) {
+      var url = new URL(window.location.href);
+      url.searchParams["delete"]('collection');
+      window.history.replaceState({}, '', url);
+    }
+  }
+  function openCollectionDetail(collectionId) {
+    if (!collectionsOverview) {
+      return;
+    }
+    collectionsOverview.classList.add('d-none');
+    collectionDetailViews.forEach(function (view) {
+      view.classList.toggle('d-none', view.dataset.collectionDetail !== String(collectionId));
+    });
+    var url = new URL(window.location.href);
+    url.searchParams.set('tab', 'collections');
+    url.searchParams.set('collection', String(collectionId));
+    window.history.replaceState({}, '', url);
+  }
+  function activateTab(tabName) {
+    tabButtons.forEach(function (btn) {
+      var isActive = btn.dataset.tab === tabName;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+    tabPanels.forEach(function (panel) {
+      panel.classList.toggle('d-none', panel.dataset.tabPanel !== tabName);
+    });
+    showCollectionsOverview(false);
+    var url = new URL(window.location.href);
+    url.searchParams["delete"]('collection');
+    if (tabName === 'profile') {
+      url.searchParams["delete"]('tab');
+    } else {
+      url.searchParams.set('tab', tabName);
+    }
+    window.history.replaceState({}, '', url);
+  }
+  tabButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      return activateTab(btn.dataset.tab);
+    });
+  });
+  document.querySelectorAll('.collection-overview-card').forEach(function (card) {
+    var open = function open() {
+      return openCollectionDetail(card.dataset.openCollection);
+    };
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
+  document.querySelectorAll('.collection-back-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      return showCollectionsOverview(true);
+    });
+  });
+  document.querySelectorAll('.profile-tab-jump').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      return activateTab(btn.dataset.tabTarget);
+    });
+  });
+  var isOwner = Boolean(config.isOwner);
+  var apiToken = ((_document$querySelect = document.querySelector('meta[name="api-token"]')) === null || _document$querySelect === void 0 ? void 0 : _document$querySelect.content) || '';
+  var apiChangePassUrl = config.apiChangePassUrl || '/api/change_pass';
+  var apiStatsUrl = config.apiStatsUrl || '/api/my-movies/stats';
+  var loginUrl = config.loginUrl || '/login';
+  var profileApiStatus = document.getElementById('profile-api-status');
+  if (profileApiStatus) {
+    var savedStatus = sessionStorage.getItem('profile_api_status');
+    if (savedStatus) {
+      sessionStorage.removeItem('profile_api_status');
+      profileApiStatus.textContent = savedStatus;
+      profileApiStatus.classList.remove('d-none');
+    }
+  }
+  var topGenresToggles = document.querySelectorAll('.top-genres-toggle');
+  var topGenresLists = document.querySelectorAll('.top-genres-list');
+  function renderTopGenresFromApi(panelEl, genres, sortBy) {
+    panelEl.innerHTML = '';
+    genres.forEach(function (genre) {
+      var _genre$moviesCount;
+      var row = document.createElement('div');
+      row.className = 'd-flex align-items-center justify-content-between small';
+      var nameEl = document.createElement('span');
+      nameEl.className = 'text-light';
+      nameEl.textContent = genre.name;
+      var metaEl = document.createElement('span');
+      metaEl.className = 'text-secondary d-flex align-items-center gap-1';
+      var countEl = document.createElement('span');
+      var count = Number((_genre$moviesCount = genre.moviesCount) !== null && _genre$moviesCount !== void 0 ? _genre$moviesCount : 0);
+      countEl.textContent = "".concat(count, " ").concat(count === 1 ? 'movie' : 'movies');
+      var hasRating = genre.averageRating !== null && genre.averageRating !== undefined;
+      var ratingEl = null;
+      if (hasRating) {
+        ratingEl = document.createElement('span');
+        ratingEl.className = 'text-warning d-inline-flex align-items-center gap-1';
+        var star = document.createElement('span');
+        star.className = 'profile-star-icon';
+        star.setAttribute('aria-hidden', 'true');
+        var ratingVal = document.createElement('span');
+        ratingVal.textContent = Number(genre.averageRating).toFixed(1);
+        ratingEl.appendChild(star);
+        ratingEl.appendChild(ratingVal);
+      }
+      if (sortBy === 'rating') {
+        if (ratingEl) {
+          metaEl.appendChild(ratingEl);
+          var dot = document.createElement('span');
+          dot.textContent = '·';
+          metaEl.appendChild(dot);
+        }
+        metaEl.appendChild(countEl);
+      } else {
+        metaEl.appendChild(countEl);
+        if (ratingEl) {
+          var _dot = document.createElement('span');
+          _dot.textContent = '·';
+          metaEl.appendChild(_dot);
+          metaEl.appendChild(ratingEl);
+        }
+      }
+      row.appendChild(nameEl);
+      row.appendChild(metaEl);
+      panelEl.appendChild(row);
+    });
+  }
+  topGenresToggles.forEach(function (btn) {
+    btn.addEventListener('click', /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+      var targetSort, activePanel, response, _json$stats, json, genres, _t;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.p = _context.n) {
+          case 0:
+            targetSort = btn.dataset.genresSort;
+            topGenresToggles.forEach(function (b) {
+              var active = b.dataset.genresSort === targetSort;
+              b.classList.toggle('btn-light', active);
+              b.classList.toggle('text-dark', active);
+              b.classList.toggle('btn-outline-secondary', !active);
+              b.classList.toggle('text-light', !active);
+            });
+            activePanel = null;
+            topGenresLists.forEach(function (list) {
+              var active = list.dataset.genresPanel === targetSort;
+              list.classList.toggle('d-flex', active);
+              list.classList.toggle('d-none', !active);
+              if (active) {
+                activePanel = list;
+              }
+            });
+            if (!(isOwner && apiToken && activePanel)) {
+              _context.n = 6;
+              break;
+            }
+            _context.p = 1;
+            _context.n = 2;
+            return fetch("".concat(apiStatsUrl, "?genreSortBy=").concat(encodeURIComponent(targetSort)), {
+              headers: {
+                'Accept': 'application/json',
+                'Authorization': "Bearer ".concat(apiToken)
+              }
+            });
+          case 2:
+            response = _context.v;
+            if (!response.ok) {
+              _context.n = 4;
+              break;
+            }
+            _context.n = 3;
+            return response.json();
+          case 3:
+            json = _context.v;
+            genres = (_json$stats = json.stats) === null || _json$stats === void 0 ? void 0 : _json$stats.topGenres;
+            if (Array.isArray(genres) && genres.length > 0) {
+              renderTopGenresFromApi(activePanel, genres, targetSort);
+            }
+          case 4:
+            _context.n = 6;
+            break;
+          case 5:
+            _context.p = 5;
+            _t = _context.v;
+          case 6:
+            return _context.a(2);
+        }
+      }, _callee, null, [[1, 5]]);
+    })));
+  });
+  var changeAvatarBtn = document.getElementById('change-avatar-btn');
+  var avatarInput = document.getElementById('avatar-input');
+  var avatarForm = document.getElementById('avatar-upload-form');
+  if (changeAvatarBtn && avatarInput && avatarForm) {
+    changeAvatarBtn.addEventListener('click', function () {
+      return avatarInput.click();
+    });
+    avatarInput.addEventListener('change', function () {
+      if (avatarInput.files && avatarInput.files.length > 0) {
+        avatarForm.submit();
+      }
+    });
+  }
+  var editBioBtn = document.getElementById('edit-bio-btn');
+  var cancelBioBtn = document.getElementById('cancel-bio-btn');
+  var bioDisplay = document.getElementById('bio-display');
+  var bioEditForm = document.getElementById('bio-edit-form');
+  var bioTextarea = document.getElementById('bio-textarea');
+  if (editBioBtn && cancelBioBtn && bioDisplay && bioEditForm) {
+    editBioBtn.addEventListener('click', function () {
+      bioDisplay.classList.add('d-none');
+      editBioBtn.classList.add('d-none');
+      bioEditForm.classList.remove('d-none');
+      if (bioTextarea) {
+        bioTextarea.focus();
+      }
+    });
+    cancelBioBtn.addEventListener('click', function () {
+      bioEditForm.classList.add('d-none');
+      bioDisplay.classList.remove('d-none');
+      editBioBtn.classList.remove('d-none');
+    });
+  }
+  var changePasswordBtn = document.getElementById('change-password-btn');
+  var changePasswordModal = document.getElementById('change-password-modal');
+  var changePasswordClose = document.getElementById('change-password-close');
+  var changePasswordCancel = document.getElementById('change-password-cancel');
+  var changePasswordForm = document.getElementById('change-password-form');
+  var changePasswordErrors = document.getElementById('change-password-errors');
+  var changePasswordSubmit = document.getElementById('change-password-submit');
+  if (changePasswordBtn && changePasswordModal) {
+    var showPasswordErrors = function showPasswordErrors(messages) {
+      if (!changePasswordErrors) {
+        return;
+      }
+      if (!messages || messages.length === 0) {
+        changePasswordErrors.innerHTML = '';
+        changePasswordErrors.classList.add('d-none');
+        return;
+      }
+      var ul = document.createElement('ul');
+      ul.className = 'mb-0 ps-3';
+      messages.forEach(function (msg) {
+        var li = document.createElement('li');
+        li.textContent = msg;
+        ul.appendChild(li);
+      });
+      changePasswordErrors.innerHTML = '';
+      changePasswordErrors.appendChild(ul);
+      changePasswordErrors.classList.remove('d-none');
+    };
+    var openPasswordModal = function openPasswordModal() {
+      showPasswordErrors([]);
+      changePasswordModal.classList.remove('d-none');
+      changePasswordModal.classList.add('d-flex');
+      document.body.style.overflow = 'hidden';
+    };
+    var closePasswordModal = function closePasswordModal() {
+      changePasswordModal.classList.add('d-none');
+      changePasswordModal.classList.remove('d-flex');
+      document.body.style.overflow = '';
+    };
+    changePasswordBtn.addEventListener('click', openPasswordModal);
+    if (changePasswordClose) {
+      changePasswordClose.addEventListener('click', closePasswordModal);
+    }
+    if (changePasswordCancel) {
+      changePasswordCancel.addEventListener('click', closePasswordModal);
+    }
+    changePasswordModal.addEventListener('click', function (event) {
+      if (event.target === changePasswordModal) {
+        closePasswordModal();
+      }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !changePasswordModal.classList.contains('d-none')) {
+        closePasswordModal();
+      }
+    });
+    if (changePasswordForm && apiToken) {
+      changePasswordForm.addEventListener('submit', /*#__PURE__*/function () {
+        var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(event) {
+          var _document$getElementB, _document$getElementB2, _document$getElementB3, _document$getElementB4, _document$getElementB5, _document$getElementB6;
+          var payload, response, data, messages, _t2;
+          return _regenerator().w(function (_context2) {
+            while (1) switch (_context2.p = _context2.n) {
+              case 0:
+                event.preventDefault();
+                showPasswordErrors([]);
+                payload = {
+                  current_password: (_document$getElementB = (_document$getElementB2 = document.getElementById('current_password')) === null || _document$getElementB2 === void 0 ? void 0 : _document$getElementB2.value) !== null && _document$getElementB !== void 0 ? _document$getElementB : '',
+                  new_password: (_document$getElementB3 = (_document$getElementB4 = document.getElementById('new_password')) === null || _document$getElementB4 === void 0 ? void 0 : _document$getElementB4.value) !== null && _document$getElementB3 !== void 0 ? _document$getElementB3 : '',
+                  new_password_confirmation: (_document$getElementB5 = (_document$getElementB6 = document.getElementById('new_password_confirmation')) === null || _document$getElementB6 === void 0 ? void 0 : _document$getElementB6.value) !== null && _document$getElementB5 !== void 0 ? _document$getElementB5 : ''
+                };
+                if (changePasswordSubmit) {
+                  changePasswordSubmit.disabled = true;
+                }
+                _context2.p = 1;
+                _context2.n = 2;
+                return fetch(apiChangePassUrl, {
+                  method: 'PATCH',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'Authorization': "Bearer ".concat(apiToken)
+                  },
+                  body: JSON.stringify(payload)
+                });
+              case 2:
+                response = _context2.v;
+                if (!(response.status === 401)) {
+                  _context2.n = 3;
+                  break;
+                }
+                window.location.href = loginUrl;
+                return _context2.a(2);
+              case 3:
+                _context2.n = 4;
+                return response.json()["catch"](function () {
+                  return {};
+                });
+              case 4:
+                data = _context2.v;
+                if (response.ok) {
+                  _context2.n = 5;
+                  break;
+                }
+                messages = [];
+                if (data.errors && _typeof(data.errors) === 'object') {
+                  Object.values(data.errors).forEach(function (arr) {
+                    if (Array.isArray(arr)) {
+                      arr.forEach(function (m) {
+                        return messages.push(String(m));
+                      });
+                    }
+                  });
+                }
+                if (messages.length === 0) {
+                  messages.push(data.message || 'Could not change password.');
+                }
+                showPasswordErrors(messages);
+                return _context2.a(2);
+              case 5:
+                sessionStorage.setItem('profile_api_status', data.message || 'Password changed successfully.');
+                window.location.reload();
+                _context2.n = 7;
+                break;
+              case 6:
+                _context2.p = 6;
+                _t2 = _context2.v;
+                showPasswordErrors(['Network error. Please try again.']);
+              case 7:
+                _context2.p = 7;
+                if (changePasswordSubmit) {
+                  changePasswordSubmit.disabled = false;
+                }
+                return _context2.f(7);
+              case 8:
+                return _context2.a(2);
+            }
+          }, _callee2, null, [[1, 6, 7, 8]]);
+        }));
+        return function (_x) {
+          return _ref2.apply(this, arguments);
+        };
+      }());
+    }
+  }
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initProfilePage);
+} else {
+  initProfilePage();
+}
 
 /***/ }),
 

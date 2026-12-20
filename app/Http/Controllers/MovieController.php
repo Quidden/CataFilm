@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Services\Movies\MovieCatalogService;
 use App\Services\Tmdb\TmdbClient;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class MovieController extends Controller
@@ -184,6 +186,47 @@ class MovieController extends Controller
     public function show(int $movieId, MovieCatalogService $catalog): View
     {
         $movie = $catalog->findOrFetch($movieId);
-        return view('movie-details', compact('movie'));
+        $userEntry = Auth::check() ? $movie->findListEntryFor(Auth::user()) : null;
+        $catafilmRating = $movie->listEntries()
+            ->whereNotNull('rating')
+            ->avg('rating');
+
+        $reviews = $movie->reviews()
+            ->with('user')
+            ->orderByLatestFirst()
+            ->get();
+
+        $userReview = Auth::check()
+            ? $reviews->firstWhere('user_id', Auth::id())
+            : null;
+
+        $reviewRatings = $movie->listEntries()
+            ->whereIn('user_id', $reviews->pluck('user_id'))
+            ->whereNotNull('rating')
+            ->pluck('rating', 'user_id');
+
+        $userCollections = Auth::check()
+            ? Auth::user()->customCollections()->withCount('movies')->latest()->get()
+            : collect();
+
+        $movieCollectionIds = (Auth::check() && $userCollections->isNotEmpty())
+            ? DB::table('collection_movie')
+                ->where('movie_id', $movie->id)
+                ->whereIn('collection_id', $userCollections->pluck('id'))
+                ->pluck('collection_id')
+                ->map(fn ($id) => (int) $id)
+                ->all()
+            : [];
+
+        return view('movie-details', compact(
+            'movie',
+            'userEntry',
+            'catafilmRating',
+            'reviews',
+            'userReview',
+            'reviewRatings',
+            'userCollections',
+            'movieCollectionIds'
+        ));
     }
 }

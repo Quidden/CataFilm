@@ -1,11 +1,14 @@
 @extends('layouts.layout')
 
 @section('content')
-    <img src="{{ asset('images/film-catalog.png') }}" alt="Background" class="side-bg half-transparent-left">
-    <img src="{{ asset('images/film-catalog.png') }}" alt="Background" class="side-bg half-transparent-right">
-
     <div class="container main-center-block rounded-0">
-        @guest
+        @auth
+            <div class="text-center py-2 mb-4">
+                <h1 class="hero-title mb-0 text-break" style="overflow-wrap: anywhere;">
+                    Welcome back, {{ auth()->user()->username }}!
+                </h1>
+            </div>
+        @else
             <div class="text-center py-2 mb-4">
                 <h1 class="hero-title mb-4"> Seems like you doesn't have an account. </h1>
 
@@ -13,10 +16,10 @@
                     Sign Up
                 </a>
             </div>
-        @endguest
+        @endauth
 
-        <div class="block-1">"Latest films added" slider list here.</div>
-        <div class="block-2">"Best films of the month" slider list here.</div>
+        <div class="block-1">"Popular on TMDb" slider list here.</div>
+        <div class="block-2">"Upcoming movies" slider list here.</div>
         <div class="block-3">"Last reviews" slider list here.</div>
     </div>
 @endsection
