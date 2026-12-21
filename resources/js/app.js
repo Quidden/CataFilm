@@ -3,6 +3,7 @@ require('bootstrap');
 
 import './movie-details';
 import './profile';
+import './home';
 
 function initSpoilers() {
     document.querySelectorAll('.spoiler-text').forEach((el) => {

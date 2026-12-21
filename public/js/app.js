@@ -5179,8 +5179,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _movie_details__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_movie_details__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _profile__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./profile */ "./resources/js/profile.js");
 /* harmony import */ var _profile__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_profile__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _home__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./home */ "./resources/js/home.js");
+/* harmony import */ var _home__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_home__WEBPACK_IMPORTED_MODULE_3__);
 
 __webpack_require__(/*! bootstrap */ "./node_modules/bootstrap/dist/js/bootstrap.esm.js");
+
 
 
 function initSpoilers() {
@@ -5250,6 +5253,68 @@ window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 //     cluster: process.env.MIX_PUSHER_APP_CLUSTER,
 //     forceTLS: true
 // });
+
+/***/ }),
+
+/***/ "./resources/js/home.js":
+/*!******************************!*\
+  !*** ./resources/js/home.js ***!
+  \******************************/
+/***/ (() => {
+
+function initHomeSliders() {
+  var sections = document.querySelectorAll('[data-slider]');
+  if (!sections.length) {
+    return;
+  }
+  sections.forEach(function (section) {
+    var track = section.querySelector('[data-slider-track]');
+    var prevBtn = section.querySelector('[data-slider-prev]');
+    var nextBtn = section.querySelector('[data-slider-next]');
+    if (!track) {
+      return;
+    }
+    var updateButtons = function updateButtons() {
+      var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (prevBtn) {
+        prevBtn.disabled = track.scrollLeft <= 2;
+      }
+      if (nextBtn) {
+        nextBtn.disabled = maxScroll <= 2 || track.scrollLeft >= maxScroll - 2;
+      }
+    };
+    var scrollByPage = function scrollByPage(direction) {
+      var step = Math.max(240, Math.floor(track.clientWidth * 0.8));
+      track.scrollBy({
+        left: direction * step,
+        behavior: 'smooth'
+      });
+    };
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        return scrollByPage(-1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        return scrollByPage(1);
+      });
+    }
+    track.addEventListener('scroll', updateButtons, {
+      passive: true
+    });
+    window.addEventListener('resize', updateButtons);
+
+    // Defer initial check slightly so images/layout settle
+    requestAnimationFrame(updateButtons);
+    setTimeout(updateButtons, 250);
+  });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initHomeSliders);
+} else {
+  initHomeSliders();
+}
 
 /***/ }),
 
